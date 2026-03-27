@@ -1,6 +1,6 @@
-# libvsync benchmarks for SV-COMP
+# libvsync benchmarks for SVCOMP
 
-This directory builds a set of SV-COMP benchmarks based on libvsync.
+This directory builds a set of SVCOMP benchmarks based on libvsync.
 With these benchmarks we hope to reduce the gap between academic tools and
 industry needs.
 
@@ -28,8 +28,8 @@ The resulting benchmark is in `build/target` and should be published to
 
 To run tests, it's better to use the same docker images used in SVCOMP. These
 images contain quite outdated compilers (gcc 5 and clang 3.9), and that might
-influence the tests. Here is how to run the clang compiler used in SVCOMP:
-
+influence the tests. Here is how to run the clang compiler used in the
+competition:
 
     cd sv-benchmarks
     docker-runs registry.gitlab.com/sosy-lab/benchmarking/sv-benchmarks/ci/clang:3.9
