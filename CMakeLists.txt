@@ -69,6 +69,7 @@ if(NOT ${INITAL_YEAR} STREQUAL ${RANGE})
 endif()
 set(TARGET_DIR ${CMAKE_CURRENT_BINARY_DIR}/target)
 set(LIBVSYNC_DIR ${PROJECT_SOURCE_DIR}/libvsync)
+set(VATOMIC_DIR ${PROJECT_SOURCE_DIR}/libvsync/vatomic)
 set(FLAGS -DVSYNC_VERIFICATION -DVSYNC_VERIFICATION_GENERIC
           -DVATOMIC_ENABLE_ATOMIC_SC)
 set(CFLAGS -m32 --std=c99)
@@ -98,6 +99,10 @@ add_custom_target(
   svcomp-copy
   # copy include files
   COMMAND ${CMAKE_COMMAND} -E copy_directory ${LIBVSYNC_DIR}/include
+          ${CMAKE_CURRENT_BINARY_DIR}/include
+  COMMAND ${CMAKE_COMMAND} -E copy_directory ${LIBVSYNC_DIR}/test/include
+          ${CMAKE_CURRENT_BINARY_DIR}/include
+  COMMAND ${CMAKE_COMMAND} -E copy_directory ${VATOMIC_DIR}/include
           ${CMAKE_CURRENT_BINARY_DIR}/include
   COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/test
   # copy files for distribution
