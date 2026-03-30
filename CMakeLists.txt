@@ -15,16 +15,22 @@ project(libvsync-svcomp LANGUAGES C CXX ASM)
 # ##############################################################################
 
 add_subdirectory(libvsync)
+set(LIBVSYNC_DIR ${PROJECT_SOURCE_DIR}/libvsync)
+set(VATOMIC_DIR ${LIBVSYNC_DIR}/vatomic)
 
 # get all spinlock tests
-file(GLOB TEST_SRCS ${PROJECT_SOURCE_DIR}/libvsync/test/spinlock/*.c)
+file(GLOB TEST_SRCS ${LIBVSYNC_DIR}/test/spinlock/*.c)
 
 # pick a few bounded queue tests
 set(TEST_SRCS
     ${TEST_SRCS} #
-    ${PROJECT_SOURCE_DIR}/libvsync/test/queue/bounded_spsc.c
-    ${PROJECT_SOURCE_DIR}/libvsync/test/queue/bounded_mpmc_check_empty.c
-    ${PROJECT_SOURCE_DIR}/libvsync/test/queue/bounded_mpmc_check_full.c)
+    ${LIBVSYNC_DIR}/test/queue/bounded_spsc.c
+    ${LIBVSYNC_DIR}/test/queue/bounded_mpmc_check_empty.c
+    ${LIBVSYNC_DIR}/test/queue/bounded_mpmc_check_full.c)
+
+# pick a test for skiplist
+set(TEST_SRCS ${TEST_SRCS} #
+              ${PROJECT_SOURCE_DIR}/test/skiplist/skiplist_bug.c)
 
 # By default test cases use the default.yml.in as template. Set
 # CONFIG_<test-case-name> to select a different config template or set OFF to
@@ -42,6 +48,7 @@ set(CONFIG_twalock data-race)
 
 set(CONFIG_clhlock memsafety)
 set(CONFIG_bounded_mpmc_check_empty memsafety)
+set(CONFIG_skiplist_bug memsafety)
 
 # ##############################################################################
 # svcomp target
@@ -68,8 +75,6 @@ if(NOT ${INITAL_YEAR} STREQUAL ${RANGE})
   set(RANGE "${INITIAL_YEAR}-${RANGE}")
 endif()
 set(TARGET_DIR ${CMAKE_CURRENT_BINARY_DIR}/target)
-set(LIBVSYNC_DIR ${PROJECT_SOURCE_DIR}/libvsync)
-set(VATOMIC_DIR ${PROJECT_SOURCE_DIR}/libvsync/vatomic)
 set(FLAGS -DVSYNC_VERIFICATION -DVSYNC_VERIFICATION_GENERIC
           -DVATOMIC_ENABLE_ATOMIC_SC)
 set(CFLAGS -m32 --std=c99)

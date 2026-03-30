@@ -1,0 +1,8 @@
+include_directories(include)
+include_directories(../../libvsync/include)
+add_subdirectory(test)
+set(TARGET skiplist_bug)
+add_executable(${TARGET} skiplist_bug.c)
+target_include_directories(${TARGET} PRIVATE include)
+target_include_directories(${TARGET} PRIVATE ../../libvsync/include)
+target_link_libraries(${TARGET} pthread)
